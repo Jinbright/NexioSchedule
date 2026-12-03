@@ -183,6 +183,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 ### iOS
 
+**真机测试（2026-12-03）**：基于 `v1.7.4-1122` 的 iOS 构建已在实体 iPhone 上试用，可正常启动和使用。使用过程中偶尔会卡顿，目前保留现有构建。
+
 在 Apple Silicon Mac 上准备 Xcode（含 iOS SDK）、JDK 25 和 Android SDK 37。Gradle 配置共享模块时也会用到 Android SDK，请通过 `ANDROID_HOME` 或 `local.properties` 指定 SDK 位置。
 
 在仓库根目录运行以下命令，将依赖源码放在同级目录。SoftGlass 0.1.4 提供本版本使用的 `liquidClear` 接口。
