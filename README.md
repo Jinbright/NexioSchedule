@@ -179,7 +179,28 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew :ui-shared:compileKotlinJvm
 ```
 
-桌面端由 `:desktopApp` 的 Compose Desktop 任务构建，iOS 端用 `iosApp/iosApp.xcodeproj` 打开运行。
+桌面端由 `:desktopApp` 的 Compose Desktop 任务构建。
+
+### iOS
+
+在 Apple Silicon Mac 上准备 Xcode（含 iOS SDK）、JDK 25 和 Android SDK 37。Gradle 配置共享模块时也会用到 Android SDK，请通过 `ANDROID_HOME` 或 `local.properties` 指定 SDK 位置。
+
+在仓库根目录运行以下命令，将依赖源码放在同级目录。SoftGlass 0.1.4 提供本版本使用的 `liquidClear` 接口。
+
+```bash
+git clone --branch 0.1.4 --depth 1 https://github.com/HaoZai000/SoftGlass.git ../softglass
+git clone --branch 0.1.1 --depth 1 https://github.com/HaoZai000/NexioUI.git ../nexioui
+```
+
+用 Xcode 打开 `iosApp/iosApp.xcodeproj`，运行 `iosApp` scheme。也可从命令行构建模拟器版。
+
+```bash
+xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
+  -configuration Debug -destination 'generic/platform=iOS Simulator' \
+  CODE_SIGNING_ALLOWED=NO ENABLE_USER_SCRIPT_SANDBOXING=NO build
+```
+
+真机要求 iOS 26.1 或以上。签名前需配置自己的 Apple 开发团队，并为 App 与 CourseWidget 配置同一团队下的 Bundle ID 和 App Group。
 
 ## 特别致谢
 

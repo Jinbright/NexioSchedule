@@ -17,7 +17,13 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google\\.android.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         mavenCentral()
         // 柔光玻璃库（独立仓库，tag 触发 JitPack 构建）
         maven("https://jitpack.io") {
