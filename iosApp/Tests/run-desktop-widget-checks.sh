@@ -25,6 +25,7 @@ fi
 xcrun --sdk iphonesimulator swiftc \
     -sdk "$widget_sdk_path" \
     -target "$widget_test_arch-apple-ios26.1-simulator" \
+    "$widget_repo_root/iosApp/CourseWidget/NexioCourseActivityAttributes.swift" \
     "$widget_repo_root/iosApp/CourseWidget/DesktopCourseWidgets.swift" \
     "$widget_test_dir/DesktopWidgetTimelineChecks.swift" \
     -o "$widget_test_output/DesktopWidgetTimelineChecks"

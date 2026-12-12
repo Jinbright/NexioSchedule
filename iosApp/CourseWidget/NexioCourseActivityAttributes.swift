@@ -81,7 +81,40 @@ enum AppL10n {
     }
 
     private struct Entry { let en: String; let tw: String; let hk: String; let ja: String }
-    private static let table: [String: Entry] = [
+    // 分批编译，避免 Swift 对数千个多语言条目同时做类型推断。
+    private static let table: [String: Entry] = {
+        var result = [String: Entry]()
+        result.merge(strings0()) { current, _ in current }
+        result.merge(strings1()) { current, _ in current }
+        result.merge(strings2()) { current, _ in current }
+        result.merge(strings3()) { current, _ in current }
+        result.merge(strings4()) { current, _ in current }
+        result.merge(strings5()) { current, _ in current }
+        result.merge(strings6()) { current, _ in current }
+        result.merge(strings7()) { current, _ in current }
+        result.merge(strings8()) { current, _ in current }
+        result.merge(strings9()) { current, _ in current }
+        result.merge(strings10()) { current, _ in current }
+        result.merge(strings11()) { current, _ in current }
+        result.merge(strings12()) { current, _ in current }
+        result.merge(strings13()) { current, _ in current }
+        result.merge(strings14()) { current, _ in current }
+        result.merge(strings15()) { current, _ in current }
+        result.merge(strings16()) { current, _ in current }
+        result.merge(strings17()) { current, _ in current }
+        result.merge(strings18()) { current, _ in current }
+        result.merge(strings19()) { current, _ in current }
+        result.merge(strings20()) { current, _ in current }
+        result.merge(strings21()) { current, _ in current }
+        result.merge(strings22()) { current, _ in current }
+        result.merge(strings23()) { current, _ in current }
+        result.merge(strings24()) { current, _ in current }
+        result.merge(strings25()) { current, _ in current }
+        result.merge(strings26()) { current, _ in current }
+        return result
+    }()
+
+    private static func strings0() -> [String: Entry] { [
         "\n保留现有课程，不覆盖": Entry(en: "\nExisting courses are kept, nothing is overwritten", tw: "\n保留現有課程，不覆蓋", hk: "\n保留現有課程，不覆蓋", ja: "\n既存の授業は保持し、上書きしません"),
         "\n将同时应用节次配置：\n上午%d节 · 下午%d节 · 晚上%d节": Entry(en: "\nSection config will also be applied:\n%d morning · %d afternoon · %d evening periods", tw: "\n將同時應用節次配置：\n上午%d節 · 下午%d節 · 晚上%d節", hk: "\n將同時應用節次配置：\n上午%d節 · 下午%d節 · 晚上%d節", ja: "\n時限設定も同時に適用されます：\n午前%d時限 · 午後%d時限 · 夜間%d時限"),
         " %s字": Entry(en: " %s chars", tw: " %s字", hk: " %s字", ja: " %s文字"),
@@ -182,6 +215,9 @@ enum AppL10n {
         "=== Nexio课程表 崩溃/轨迹日志导出 ===": Entry(en: "=== Nexio Schedule crash/trace log export ===", tw: "=== Nexio課程表 崩潰/軌跡日誌匯出 ===", hk: "=== Nexio課程表 崩潰/軌跡日誌導出 ===", ja: "=== Nexio時間割 クラッシュ／トレースログのエクスポート ==="),
         "=== Nexio课程表 崩溃报告 ===": Entry(en: "=== Nexio Schedule crash report ===", tw: "=== Nexio課程表 崩潰報告 ===", hk: "=== Nexio課程表 崩潰報告 ===", ja: "=== Nexio時間割 クラッシュレポート ==="),
         "=== 其它崩溃记录 ===": Entry(en: "=== Other crash records ===", tw: "=== 其它崩潰記錄 ===", hk: "=== 其它崩潰記錄 ===", ja: "=== その他のクラッシュ記録 ==="),
+    ] }
+
+    private static func strings1() -> [String: Entry] { [
         "=== 功能轨迹（最近 %d 分钟） ===": Entry(en: "=== Feature trace (last %d min) ===", tw: "=== 功能軌跡（最近 %d 分鐘） ===", hk: "=== 功能軌跡（最近 %d 分鐘） ===", ja: "=== 機能トレース（直近 %d 分） ==="),
         "=== 已捕获崩溃 (%d) ===": Entry(en: "=== Captured crashes (%d) ===", tw: "=== 已捕獲崩潰 (%d) ===", hk: "=== 已捕獲崩潰 (%d) ===", ja: "=== 捕捉したクラッシュ (%d) ==="),
         "=== 本机会话 ===": Entry(en: "=== Local session ===", tw: "=== 本機會話 ===", hk: "=== 本機會話 ===", ja: "=== ローカルセッション ==="),
@@ -282,6 +318,9 @@ enum AppL10n {
         "°C": Entry(en: "°C", tw: "°C", hk: "°C", ja: "°C"),
         "—": Entry(en: "—", tw: "—", hk: "—", ja: "—"),
         "• 假期日期不会发送课程提醒\n• 调休日按补课安排调度课程": Entry(en: "• No course reminders are sent on holiday dates\n• Adjusted workdays follow the configured makeup classes", tw: "• 假期日期不會傳送課程提醒\n• 補班日依補課安排調度課程", hk: "• 假期日期不會傳送課程提醒\n• 調休日按補課安排調度課程", ja: "• 休日には授業のリマインダーを送信しません\n• 振替出勤日は補講の設定に従って授業を調整します"),
+    ] }
+
+    private static func strings2() -> [String: Entry] { [
         "• 长假可能带来教学周的重组，并引发后续教学周的顺延更改\n• 可在此进行教学周重组，后续教学周将重新分配计算": Entry(en: "• Long breaks may reorganize teaching weeks and shift the following ones\n• Reorganize teaching weeks here; subsequent weeks will be recalculated", tw: "• 長假可能導致教學週重組，並造成後續教學週順延\n• 可在這裡進行教學週重組，後續教學週將重新分配計算", hk: "• 長假可能導致教學週重組，並造成後續教學週順延\n• 可於此進行教學週重組，後續教學週將重新分配計算", ja: "• 長期の休みにより授業週が再編成され、以降の授業週が繰り下がる場合があります\n• ここで授業週を再編成できます。以降の授業週は再計算されます"),
         "…(完整内容见附件)": Entry(en: "… (full content in the attachment)", tw: "…(完整內容見附件)", hk: "…(完整內容見附件)", ja: "…（全文は添付ファイルをご覧ください）"),
         "…另有 %d 条未展开": Entry(en: "…%d more not shown", tw: "…另有 %d 條未展開", hk: "…另有 %d 條未展開", ja: "…他 %d 件は折りたたみ中"),
@@ -382,6 +421,9 @@ enum AppL10n {
         "严重污染": Entry(en: "Severe pollution", tw: "嚴重污染", hk: "嚴重污染", ja: "深刻な汚染"),
         "严重霾": Entry(en: "Severe haze", tw: "嚴重霾", hk: "嚴重霾", ja: "深刻な煙霧"),
         "个会被改写": Entry(en: "will be rewritten", tw: "個會被改寫", hk: "個會被改寫", ja: "件が上書きされます"),
+    ] }
+
+    private static func strings3() -> [String: Entry] { [
         "中": Entry(en: "Moderate", tw: "中", hk: "中", ja: "中"),
         "中到大雨": Entry(en: "Moderate to heavy rain", tw: "中到大雨", hk: "中到大雨", ja: "中雨から大雨"),
         "中到大雪": Entry(en: "Moderate to heavy snow", tw: "中到大雪", hk: "中到大雪", ja: "中雪から大雪"),
@@ -482,6 +524,9 @@ enum AppL10n {
         "优化主界面切页动画效果": Entry(en: "Improve the main page switch animation", tw: "最佳化主介面切頁動畫效果", hk: "優化主界面切頁動畫效果", ja: "メイン画面のページ切り替えアニメーションを改善"),
         "优化主页面间切换的动画，更流畅": Entry(en: "Improve main page switch animations for smoother motion", tw: "最佳化主頁面間切換的動畫，更流暢", hk: "優化主頁面間切換的動畫，更流暢", ja: "メイン画面間の切り替えアニメーションを改善し、より滑らかに"),
         "优化了应用个性化页面排版": Entry(en: "Improve the Personalization page layout", tw: "優化了應用個性化頁面排版", hk: "優化了應用個性化頁面排版", ja: "アプリのパーソナライズ画面のレイアウトを改善"),
+    ] }
+
+    private static func strings4() -> [String: Entry] { [
         "优化了部分设置使用逻辑": Entry(en: "Improve some settings logic", tw: "優化了部分設定使用邏輯", hk: "優化了部分設定使用邏輯", ja: "一部の設定の動作ロジックを改善"),
         "优化二级页面转场动画，更跟手且支持中途打断续播": Entry(en: "Improve secondary page transitions: more responsive and interruptible mid-flight", tw: "最佳化二級頁面轉場動畫，更跟手且支援中途打斷續播", hk: "優化二級頁面轉場動畫，更跟手且支持中途打斷續播", ja: "サブページの遷移アニメーションを改善し、指の動きにより追従し、途中で中断して再開できるようにしました"),
         "优化今日助手卡排版": Entry(en: "Improve the Today assistant card layout", tw: "最佳化今日助手卡排版", hk: "優化今日助手卡排版", ja: "今日アシスタントカードのレイアウトを改善"),
@@ -582,6 +627,9 @@ enum AppL10n {
         "优化课表页玻璃渲染链路，滑动更稳更省电": Entry(en: "Improve timetable glass rendering for steadier, more power-efficient scrolling", tw: "最佳化課表頁玻璃渲染鏈路，滑動更穩更省電", hk: "優化課表頁玻璃渲染鏈路，滑動更穩更省電", ja: "時間割ページのグラス描画処理を改善し、スクロールをより安定させ、消費電力を抑えました"),
         "优化返回今日/今周按钮，更方便": Entry(en: "Improve the Back to Today/This Week buttons for convenience", tw: "最佳化返回今日/今周按鈕，更方便", hk: "優化返回今日/今周按鈕，更方便", ja: "「今日へ戻る」「今週へ戻る」ボタンを使いやすく改善"),
         "优化返回手势与引导页的显示效果": Entry(en: "Improve back gesture handling and the onboarding page layout", tw: "最佳化返回手勢與引導頁的顯示效果", hk: "優化返回手勢與引導頁的顯示效果", ja: "戻るジェスチャーと導入ページの表示を改善"),
+    ] }
+
+    private static func strings5() -> [String: Entry] { [
         "优化连贯动画时长与预测性返回手感": Entry(en: "Improve shared-element transition timing and predictive back feel", tw: "最佳化連貫動畫時長與預測性返回手感", hk: "優化連貫動畫時長與預測性返回手感", ja: "共通トランジションの時間と予測戻り操作の手触りを改善"),
         "优化连贯动画的动画效果": Entry(en: "Improve shared-element transition effects", tw: "最佳化連貫動畫的動畫效果", hk: "優化連貫動畫的動畫效果", ja: "連続したアニメーションの動きを改善"),
         "优化连贯动画预测性返回手感": Entry(en: "Improve predictive back feel of shared-element transitions", tw: "最佳化連貫動畫預測性返回手感", hk: "優化連貫動畫預測性返回手感", ja: "連続アニメーションの予測型戻る操作の手触りを改善"),
@@ -682,6 +730,9 @@ enum AppL10n {
         "修复小米超级岛通知重复发送的问题": Entry(en: "Fix duplicate Xiaomi Super Island notifications", tw: "修復小米超級島通知重複傳送的問題", hk: "修復小米超級島通知重複發送的問題", ja: "Xiaomi スーパーアイランド通知が重複して送信される問題を修正"),
         "修复小组件显示异常": Entry(en: "Fix widget display issues", tw: "修復小元件顯示異常", hk: "修復小組件顯示異常", ja: "ウィジェットの表示異常を修正"),
         "修复小部件页在HyperOS3风格显示异常": Entry(en: "Fix widget page display glitches in HyperOS 3 style", tw: "修復小部件頁在HyperOS3風格顯示異常", hk: "修復小部件頁在HyperOS3風格顯示異常", ja: "HyperOS 3 スタイルでウィジェットページの表示が崩れる問題を修正"),
+    ] }
+
+    private static func strings6() -> [String: Entry] { [
         "修复平板端弹窗背景显示异常": Entry(en: "Fix incorrect dialog backgrounds on tablets", tw: "修復平板端彈窗背景顯示異常", hk: "修復平板端彈窗背景顯示異常", ja: "タブレット版でダイアログの背景がおかしく表示される問題を修正"),
         "修复应用部分已知问题": Entry(en: "Fix some known issues", tw: "修復應用部分已知問題", hk: "修復應用部分已知問題", ja: "アプリの既知の問題を一部修正"),
         "修复拾光JSON导入课程颜色分配异常": Entry(en: "Fix course color assignment in ShiGuang JSON import", tw: "修復拾光JSON匯入課程顏色分配異常", hk: "修復拾光JSON導入課程顏色分配異常", ja: "拾光 JSON インポート時の授業色割り当て異常を修正"),
@@ -782,6 +833,9 @@ enum AppL10n {
         "修复预测性返回开关需重启应用才生效": Entry(en: "Fix the predictive back toggle requiring an app restart to take effect", tw: "修復預測性返回開關需重啟應用才生效", hk: "修復預測性返回開關需重啓應用才生效", ja: "予測戻るスイッチがアプリ再起動後にしか効かない問題を修正"),
         "修改与再创作：可以 fork 并自由修改，功能、配色、课表逻辑都可以换成你自己的。": Entry(en: "Modify and build on it: you may fork and change it freely — features, colors, and scheduling logic included.", tw: "修改與再創作：可以 fork 並自由修改，功能、配色、課表邏輯都可以換成你自己的。", hk: "修改與再創作：可以 fork 並自由修改，功能、配色、課表邏輯都可以換成你自己的。", ja: "変更と再創作：fork して自由に改変できます。機能、配色、時間割のロジックも自分好みに変えられます。"),
         "倒计时": Entry(en: "Countdown", tw: "倒計時", hk: "倒計時", ja: "カウントダウン"),
+    ] }
+
+    private static func strings7() -> [String: Entry] { [
         "假": Entry(en: "H", tw: "假", hk: "假", ja: "偽"),
         "假期与调休": Entry(en: "Holidays & Adjusted Days", tw: "假期與調休", hk: "假期與調休", ja: "祝日と振替休日"),
         "假期与调休安排的获取来源": Entry(en: "Source for holiday and adjusted workday arrangements", tw: "假期與調休安排的獲取來源", hk: "假期與調休安排的獲取來源", ja: "祝日・振替休日の情報取得元"),
@@ -882,6 +936,9 @@ enum AppL10n {
         "分享课表的endWeek无效": Entry(en: "Invalid endWeek in shared schedule", tw: "分享課表的endWeek無效", hk: "分享課表的endWeek無效", ja: "共有された時間割の endWeek が無効です"),
         "分享课表的selectedWeeks无效": Entry(en: "Invalid selectedWeeks in shared schedule", tw: "分享課表的selectedWeeks無效", hk: "分享課表的selectedWeeks無效", ja: "共有された時間割の selectedWeeks が無効です"),
         "分享课表的selectedWeeks超出支持范围": Entry(en: "selectedWeeks exceed the supported range", tw: "分享課表的selectedWeeks超出支援範圍", hk: "分享課表的selectedWeeks超出支持範圍", ja: "共有された時間割の selectedWeeks が対応範囲を超えています"),
+    ] }
+
+    private static func strings8() -> [String: Entry] { [
         "分享课表的selectedWeeks重复": Entry(en: "Duplicate weeks in selectedWeeks", tw: "分享課表的selectedWeeks重複", hk: "分享課表的selectedWeeks重複", ja: "共有された時間割の selectedWeeks が重複しています"),
         "分享课表的startWeek无效": Entry(en: "Invalid startWeek in shared schedule", tw: "分享課表的startWeek無效", hk: "分享課表的startWeek無效", ja: "共有された時間割の startWeek が無効です"),
         "分享课表的weekType无效": Entry(en: "Invalid weekType in shared schedule", tw: "分享課表的weekType無效", hk: "分享課表的weekType無效", ja: "共有された時間割の weekType が無効です"),
@@ -982,6 +1039,9 @@ enum AppL10n {
         "别羡慕别人有课充实，你空虚得很彻底": Entry(en: "Don't envy anyone's packed schedule — your emptiness is nothing if not thorough", tw: "別羨慕別人有課充實，你空虛得很徹底", hk: "別羨慕別人有課充實，你空虛得很徹底", ja: "他人の授業で充実した生活を羨まないで。あなたの虚無は完璧"),
         "别装了，书包拉链你都摸三遍了": Entry(en: "Drop the act — you've touched that backpack zipper three times", tw: "別裝了，書包拉鏈你都摸三遍了", hk: "別裝了，書包拉鏈你都摸三遍了", ja: "演技やめろ、カバンのファスナーもう3回触ってる"),
         "别装了，你打开书只是为了挡脸": Entry(en: "Drop the act — you opened the book to hide your face", tw: "別裝了，你開啟書只是為了擋臉", hk: "別裝了，你打開書只是為了擋臉", ja: "芝居はやめよう。本を開いたのは顔を隠すためだけだよ"),
+    ] }
+
+    private static func strings9() -> [String: Entry] { [
         "别装充实了，你今天干了啥自己清楚": Entry(en: "Drop the productive act — you know exactly what you did today", tw: "別裝充實了，你今天干了啥自己清楚", hk: "別裝充實了，你今天干了啥自己清楚", ja: "充実してるフリはやめて。今日何したか自分でわかってるでしょ"),
         "别躺出褥子，明天课表会找你算账": Entry(en: "Don't sink too deep into the mattress — tomorrow's schedule will come collect", tw: "別躺出褥子，明天課表會找你算賬", hk: "別躺出褥子，明天課表會找你算賬", ja: "布団に埋もれないで。明日の時間割がツケを取りに来ます"),
         "别问同学借笔记，你借的是别人的努力": Entry(en: "Don't borrow a classmate's notes — that's their effort you're borrowing", tw: "別問同學借筆記，你借的是別人的努力", hk: "別問同學借筆記，你借的是別人的努力", ja: "クラスメイトにノートを借りないで、借りてるのはその人の努力だよ"),
@@ -1082,6 +1142,9 @@ enum AppL10n {
         "同时对比多个课表的排班情况": Entry(en: "Compare shifts across multiple schedules at once", tw: "同時對比多個課表的排班情況", hk: "同時對比多個課表的排班情況", ja: "複数の時間割の編成を一度に比較できます"),
         "同桌补觉，你补瓜，分工合理": Entry(en: "Your deskmate naps, you catch up on gossip — sensible division of labor", tw: "同桌補覺，你補瓜，分工合理", hk: "同桌補覺，你補瓜，分工合理", ja: "隣の子は仮眠、あなたは噂話をキャッチアップ。合理的な役割分担だね"),
         "同桌都睡着了，就你还清醒地浪费课间": Entry(en: "Even your deskmate is asleep — only you are lucidly wasting the break", tw: "同桌都睡著了，就你還清醒地浪費課間", hk: "同桌都睡着了，就你還清醒地浪費課間", ja: "隣の席の人はもう寝ている。あなただけが起きて休み時間を無駄にしている"),
+    ] }
+
+    private static func strings10() -> [String: Entry] { [
         "同步中…": Entry(en: "Syncing…", tw: "同步中…", hk: "同步中…", ja: "同期中…"),
         "同步到云端": Entry(en: "Sync to Cloud", tw: "同步到雲端", hk: "同步到雲端", ja: "クラウドに同期"),
         "同步到日历": Entry(en: "Sync to Calendar", tw: "同步到日曆", hk: "同步到日曆", ja: "カレンダーに同期"),
@@ -1182,6 +1245,9 @@ enum AppL10n {
         "多源融合（推荐）": Entry(en: "Multi-source blend (recommended)", tw: "多源融合（推薦）", hk: "多源融合（推薦）", ja: "複数ソースの統合（おすすめ）"),
         "多看两眼，课也不会少一节": Entry(en: "Stare all you want — the class count won't drop by one", tw: "多看兩眼，課也不會少一節", hk: "多看兩眼，課也不會少一節", ja: "何度見ても、授業が1時限減るわけではない"),
         "多睡会儿，早餐和午餐合并也行": Entry(en: "Sleep in — brunch still counts", tw: "多睡會兒，早餐和午餐合併也行", hk: "多睡會兒，早餐和午餐合併也行", ja: "もっと寝てもいい、朝昼兼用でも構わない"),
+    ] }
+
+    private static func strings11() -> [String: Entry] { [
         "夜深了，你的待办列表还醒着，你快睡了": Entry(en: "It's late — your to-do list is still awake and you're nearly asleep", tw: "夜深了，你的待辦列表還醒著，你快睡了", hk: "夜深了，你的待辦列表還醒着，你快睡了", ja: "夜更けだよ。やることリストはまだ起きてるのに、あなたはもう寝落ちしそう"),
         "夜色正好，可惜你在教室，不在操场": Entry(en: "The night is lovely — shame you're in a classroom, not out on the field", tw: "夜色正好，可惜你在教室，不在操場", hk: "夜色正好，可惜你在教室，不在操場", ja: "いい夜なのに、あなたは運動場じゃなく教室にいるのが残念"),
         "夜课间的安静，适合反省——反省完接着玩": Entry(en: "The late-break quiet is perfect for self-reflection — then back to playing", tw: "夜課間的安靜，適合反省——反省完接著玩", hk: "夜課間的安靜，適合反省——反省完接着玩", ja: "夜の休み時間の静けさは反省にぴったり——反省したらまた遊ぼう"),
@@ -1282,6 +1348,9 @@ enum AppL10n {
         "导出支持ICS日历格式、单独选择课表，并可自定义保存位置": Entry(en: "Export supports ICS calendar format, per-timetable selection and custom save locations", tw: "匯出支援ICS日曆格式、單獨選擇課表，並可自定義儲存位置", hk: "導出支持ICS日曆格式、單獨選擇課表，並可自定義保存位置", ja: "書き出しは ICS カレンダー形式に対応し、時間割を個別に選択して保存先も指定できます"),
         "导出格式": Entry(en: "Export Format", tw: "匯出格式", hk: "導出格式", ja: "書き出し形式"),
         "导出课表": Entry(en: "Export Schedule", tw: "匯出課表", hk: "導出課表", ja: "時間割を書き出す"),
+    ] }
+
+    private static func strings12() -> [String: Entry] { [
         "导出课表为JSON格式": Entry(en: "Export the schedule as a JSON file", tw: "匯出課表為JSON格式", hk: "導出課表為JSON格式", ja: "時間割を JSON 形式で書き出す"),
         "导出课表为日程格式": Entry(en: "Export the schedule as a calendar file", tw: "匯出課表為日程格式", hk: "導出課表為日程格式", ja: "時間割をカレンダー形式で書き出す"),
         "导航": Entry(en: "Navigation", tw: "導航", hk: "導航", ja: "ナビゲーション"),
@@ -1382,6 +1451,9 @@ enum AppL10n {
         "已识别节次配置：上午%d节 · 下午%d节 · 晚上%d节": Entry(en: "Section config identified: %d morning · %d afternoon · %d evening periods", tw: "已識別節次配置：上午%d節 · 下午%d節 · 晚上%d節", hk: "已識別節次配置：上午%d節 · 下午%d節 · 晚上%d節", ja: "時限設定を認識しました：午前 %d 時限 · 午後 %d 時限 · 夜 %d 時限"),
         "已跳过 %d 门课程：缺少上课星期、节次或周次": Entry(en: "Skipped %d courses: missing weekday, period or weeks", tw: "已略過 %d 門課程：缺少上課星期、節次或週次", hk: "已略過 %d 門課程：缺少上課星期、節次或週次", ja: "%d 件の授業をスキップしました：曜日、時限、または週が未設定です"),
         "已迁移到 :ui-shared 的页面": Entry(en: "Pages migrated to :ui-shared", tw: "已遷移到 :ui-shared 的頁面", hk: "已遷移到 :ui-shared 的頁面", ja: ":ui-shared に移行済みのページ"),
+    ] }
+
+    private static func strings13() -> [String: Entry] { [
         "已连接": Entry(en: "Connected", tw: "已連線", hk: "已連接", ja: "接続済み"),
         "已连接 · 上次 %s": Entry(en: "Connected · last %s", tw: "已連線 · 上次 %s", hk: "已連接 · 上次 %s", ja: "接続済み · 前回 %s"),
         "已选中 %d 个课表": Entry(en: "%d schedules selected", tw: "已選中 %d 個課表", hk: "已選中 %d 個課表", ja: "%d個の時間割を選択しました"),
@@ -1482,6 +1554,9 @@ enum AppL10n {
         "待发版": Entry(en: "Awaiting release", tw: "待發版", hk: "待發版", ja: "リリース待ち"),
         "待处理": Entry(en: "Pending", tw: "待處理", hk: "待處理", ja: "処理待ち"),
         "待配置补班课程": Entry(en: "Makeup classes pending", tw: "待配置補班課程", hk: "待配置補班課程", ja: "振替授業の設定待ち"),
+    ] }
+
+    private static func strings14() -> [String: Entry] { [
         "很强，尽量避开正午": Entry(en: "Very high, avoid midday", tw: "很強，儘量避開正午", hk: "很強，儘量避開正午", ja: "非常に強い。正午は避けてください"),
         "微信扫码 · 金额随意": Entry(en: "Scan with WeChat · Any amount", tw: "微信掃碼 · 金額隨意", hk: "微信掃碼 · 金額隨意", ja: "WeChat でスキャン · 金額はご自由に"),
         "必填": Entry(en: "Required", tw: "必填", hk: "必填", ja: "必須"),
@@ -1582,6 +1657,9 @@ enum AppL10n {
         "提醒时机": Entry(en: "Reminder Timing", tw: "提醒時機", hk: "提醒時機", ja: "リマインダーのタイミング"),
         "提醒时间": Entry(en: "Reminder Time", tw: "提醒時間", hk: "提醒時間", ja: "リマインダーの時間"),
         "提醒节次": Entry(en: "Reminder periods", tw: "提醒節次", hk: "提醒節次", ja: "通知する時限"),
+    ] }
+
+    private static func strings15() -> [String: Entry] { [
         "搜索": Entry(en: "Search", tw: "搜尋", hk: "搜尋", ja: "検索"),
         "搜索失败，请重试": Entry(en: "Search failed. Please try again.", tw: "搜尋失敗，請重試", hk: "搜尋失敗，請重試", ja: "検索に失敗しました。もう一度お試しください"),
         "搜索学校": Entry(en: "Search schools", tw: "搜尋學校", hk: "搜尋學校", ja: "学校を検索"),
@@ -1682,6 +1760,9 @@ enum AppL10n {
         "新增支持后端公告能力": Entry(en: "Add backend announcement support", tw: "新增支援後端公告能力", hk: "新增支持後端公告能力", ja: "バックエンドからのお知らせ機能に対応"),
         "新增支持添加教学周重组规则，来自PR提供者 @yulimfish": Entry(en: "Add teaching week rearrangement rules, by @yulimfish", tw: "新增支援新增教學周重組規則，來自PR提供者 @yulimfish", hk: "新增支持添加教學周重組規則，來自PR提供者 @yulimfish", ja: "教授週の再編成ルールを追加できるようにしました（PR 提供：@yulimfish）"),
         "新增支持自定义节次名称": Entry(en: "Add custom period names", tw: "新增支援自定義節次名稱", hk: "新增支持自定義節次名稱", ja: "時限名のカスタムに対応しました"),
+    ] }
+
+    private static func strings16() -> [String: Entry] { [
         "新增支持节假日末期课程排除，来自PR提供者 @yulimfish": Entry(en: "Add excluding courses at the tail of holidays, by @yulimfish", tw: "新增支援節假日末期課程排除，來自PR提供者 @yulimfish", hk: "新增支持節假日末期課程排除，來自PR提供者 @yulimfish", ja: "祝日期間の終わりにある授業を除外する機能を追加（PR提供：@yulimfish）"),
         "新增支持莫奈取色（Android 12+）": Entry(en: "Add Monet dynamic color (Android 12+)", tw: "新增支援莫奈取色（Android 12+）", hk: "新增支持莫奈取色（Android 12+）", ja: "Monet ダイナミックカラーに対応（Android 12 以降）"),
         "新增支持设置特殊课程时间": Entry(en: "Add setting times for special courses", tw: "新增支援設定特殊課程時間", hk: "新增支持設定特殊課程時間", ja: "特別授業の時刻を設定できるようにしました"),
@@ -1782,6 +1863,9 @@ enum AppL10n {
         "明早有早%s，%s": Entry(en: "Early class at %s tomorrow: %s", tw: "明早有早%s，%s", hk: "明早有早%s，%s", ja: "明日朝 %s の早い授業があります、%s"),
         "明早有课，%s %s": Entry(en: "Morning class tomorrow: %s %s", tw: "明早有課，%s %s", hk: "明早有課，%s %s", ja: "明日の朝に授業あり、%s %s"),
         "星期一": Entry(en: "Monday", tw: "星期一", hk: "星期一", ja: "月曜日"),
+    ] }
+
+    private static func strings17() -> [String: Entry] { [
         "星期三": Entry(en: "Wednesday", tw: "星期三", hk: "星期三", ja: "水曜日"),
         "星期二": Entry(en: "Tuesday", tw: "星期二", hk: "星期二", ja: "火曜日"),
         "星期五": Entry(en: "Friday", tw: "星期五", hk: "星期五", ja: "金曜日"),
@@ -1882,6 +1966,9 @@ enum AppL10n {
         "服务器地址": Entry(en: "Server URL", tw: "伺服器地址", hk: "伺服器地址", ja: "サーバーアドレス"),
         "服务器地址填写上方地址；如果设置了 Token 就填同一个值": Entry(en: "Paste the URL above; enter the same token if you set one", tw: "伺服器地址填寫上方地址；如果設定了 Token 就填同一個值", hk: "伺服器地址填寫上方地址；如果設定了 Token 就填同一個值", ja: "サーバーアドレスには上の URL を入力。Token を設定した場合は同じ値を入力してください"),
         "服务器未返回口令": Entry(en: "The server did not return a share code", tw: "伺服器未返回口令", hk: "伺服器未返回口令", ja: "サーバーが共有コードを返しませんでした"),
+    ] }
+
+    private static func strings18() -> [String: Entry] { [
         "服务器配置": Entry(en: "Server Configuration", tw: "伺服器配置", hk: "伺服器配置", ja: "サーバー設定"),
         "服务器错误 HTTP %d": Entry(en: "Server error HTTP %d", tw: "伺服器錯誤 HTTP %d", hk: "伺服器錯誤 HTTP %d", ja: "サーバーエラー HTTP %d"),
         "服务器错误 HTTP %s": Entry(en: "Server error HTTP %s", tw: "伺服器錯誤 HTTP %s", hk: "伺服器錯誤 HTTP %s", ja: "サーバーエラー HTTP %s"),
@@ -1982,6 +2069,9 @@ enum AppL10n {
         "检查应用新版本": Entry(en: "Checks for new versions of the App", tw: "檢查應用新版本", hk: "檢查應用新版本", ja: "アプリの新しいバージョンを確認します"),
         "检查更新": Entry(en: "Check for Updates", tw: "檢查更新", hk: "檢查更新", ja: "更新を確認"),
         "检查更新失败": Entry(en: "Failed to check for updates", tw: "檢查更新失敗", hk: "檢查更新失敗", ja: "更新の確認に失敗しました"),
+    ] }
+
+    private static func strings19() -> [String: Entry] { [
         "检查更新失败，请检查网络连接": Entry(en: "Failed to check for updates. Check your network connection", tw: "檢查更新失敗，請檢查網路連線", hk: "檢查更新失敗，請檢查網絡連接", ja: "更新の確認に失敗しました。ネットワーク接続を確認してください"),
         "检测到崩溃，日志已自动保存，可直接分享": Entry(en: "Crash detected. The log has been saved automatically and is ready to share", tw: "檢測到崩潰，日誌已自動儲存，可直接分享", hk: "檢測到崩潰，日誌已自動保存，可直接分享", ja: "クラッシュを検出しました。ログは自動保存されたため、そのまま共有できます"),
         "楼道灯比教室亮，也比你的前途亮一点": Entry(en: "The hallway light is brighter than the classroom's — and than your future, just barely", tw: "樓道燈比教室亮，也比你的前途亮一點", hk: "樓道燈比教室亮，也比你的前途亮一點", ja: "廊下の灯りは教室より明るく、君の将来より少しだけ明るい"),
@@ -2082,6 +2172,9 @@ enum AppL10n {
         "添加课程（弹窗）": Entry(en: "Add course (dialog)", tw: "新增課程（彈窗）", hk: "添加課程（彈窗）", ja: "授業を追加（ダイアログ）"),
         "添加课表": Entry(en: "Add Schedule", tw: "新增課表", hk: "添加課表", ja: "時間割を追加"),
         "添加调休工作日": Entry(en: "Add Adjusted Workday", tw: "新增調休工作日", hk: "添加調休工作日", ja: "振替休日（勤務日）を追加"),
+    ] }
+
+    private static func strings20() -> [String: Entry] { [
         "清晨没课，食堂都比你有安排": Entry(en: "No class this morning — even the canteen has more plans than you", tw: "清晨沒課，食堂都比你有安排", hk: "清晨沒課，食堂都比你有安排", ja: "朝早く授業がない日は、食堂だってあなたより予定が詰まってる"),
         "清理下载中间态：%s": Entry(en: "Cleaned up partial download: %s", tw: "清理下載中間態：%s", hk: "清理下載中間態：%s", ja: "ダウンロードの中途状態をクリア：%s"),
         "清理损坏APK: %s 原因=%s": Entry(en: "Cleaned up corrupt APK: %s reason=%s", tw: "清理損壞APK: %s 原因=%s", hk: "清理損壞APK: %s 原因=%s", ja: "破損した APK を削除しました: %s 理由=%s"),
@@ -2182,6 +2275,9 @@ enum AppL10n {
         "移出文件夹，回到根目录": Entry(en: "Remove from folder and move to root", tw: "移出資料夾，回到根目錄", hk: "移出資料夾，回到根目錄", ja: "フォルダーから出してルートに移動"),
         "移动": Entry(en: "Move", tw: "移動", hk: "移動", ja: "移動"),
         "移动到": Entry(en: "Move To", tw: "移動到", hk: "移動到", ja: "移動先"),
+    ] }
+
+    private static func strings21() -> [String: Entry] { [
         "稍后": Entry(en: "Later", tw: "稍後", hk: "稍後", ja: "後で"),
         "稳定版": Entry(en: "Stable", tw: "穩定版", hk: "穩定版", ja: "安定版"),
         "稳定设备标识（不可逆哈希）、设备型号、品牌/厂商、系统版本、应用版本、事件时间": Entry(en: "Stable device identifier (irreversible hash), device model, brand/manufacturer, system version, app version, and event timestamps", tw: "穩定裝置標識（不可逆雜湊）、裝置型號、品牌/廠商、系統版本、應用版本、事件時間", hk: "穩定設備標識（不可逆哈希）、設備型號、品牌/廠商、系統版本、應用版本、事件時間", ja: "安定した端末識別子（不可逆ハッシュ）、端末モデル、ブランド／メーカー、OS バージョン、アプリバージョン、イベント発生日時"),
@@ -2282,6 +2378,9 @@ enum AppL10n {
         "老师声音越稳，你眼皮越重": Entry(en: "The steadier the teacher's voice, the heavier your eyelids", tw: "老師聲音越穩，你眼皮越重", hk: "老師聲音越穩，你眼皮越重", ja: "先生の声が落ち着いているほど、あなたのまぶたは重くなる"),
         "老师拖堂一分钟，你少活一年": Entry(en: "Every minute the teacher runs over costs you a year of life", tw: "老師拖堂一分鐘，你少活一年", hk: "老師拖堂一分鐘，你少活一年", ja: "先生が1分延長するたび、あなたの寿命が1年縮む"),
         "老师提问的概率在上升，你的低头角度也是": Entry(en: "The odds of the teacher cold-calling are rising — so is your head-tilt angle", tw: "老師提問的機率在上升，你的低頭角度也是", hk: "老師提問的概率在上升，你的低頭角度也是", ja: "先生が指名する確率が上がってる。あなたがうつむく角度もね"),
+    ] }
+
+    private static func strings22() -> [String: Entry] { [
         "老师擦黑板的声音，是你的白噪音": Entry(en: "The sound of the teacher wiping the board is your white noise", tw: "老師擦黑板的聲音，是你的白噪音", hk: "老師擦黑板的聲音，是你的白噪音", ja: "先生が黒板を拭く音が、あなたのホワイトノイズ"),
         "老师的进度条在走，你的倒计时在蹦迪": Entry(en: "The teacher's progress bar is crawling; your countdown is clubbing", tw: "老師的進度條在走，你的倒計時在蹦迪", hk: "老師的進度條在走，你的倒計時在蹦迪", ja: "先生の進捗バーはのろのろ、あなたのカウントダウンはクラブで踊っている"),
         "老师讲公式，你脑子里全是菜名": Entry(en: "The teacher is explaining formulas; your head is full of menu items", tw: "老師講公式，你腦子裡全是菜名", hk: "老師講公式，你腦子裏全是菜名", ja: "先生は公式を説明している、君の頭の中は料理名だらけ"),
@@ -2382,6 +2481,9 @@ enum AppL10n {
         "请先填写名称": Entry(en: "Enter a name first", tw: "請先填寫名稱", hk: "請先填寫名稱", ja: "先に名前を入力してください"),
         "请先打开手机蓝牙": Entry(en: "Turn on Bluetooth on your phone first", tw: "請先開啟手機藍牙", hk: "請先開啟手機藍牙", ja: "まずスマートフォンの Bluetooth をオンにしてください"),
         "请先打开课表页面再分析": Entry(en: "Open your timetable page first, then analyze", tw: "請先開啟課表頁面再分析", hk: "請先打開課表頁面再分析", ja: "解析する前に、まず時間割ページを開いてください"),
+    ] }
+
+    private static func strings23() -> [String: Entry] { [
         "请先调用 savePresetTimeSlots 提交基础时间段": Entry(en: "Call savePresetTimeSlots first to submit the base time slots", tw: "請先呼叫 savePresetTimeSlots 提交基礎時段", hk: "請先呼叫 savePresetTimeSlots 提交基礎時段", ja: "まず savePresetTimeSlots を呼び出して基本の時間帯を送信してください"),
         "请先选择上课周次": Entry(en: "Please select the course weeks first", tw: "請先選擇上課周次", hk: "請先選擇上課周次", ja: "まず授業の週次を選択してください"),
         "请先选择要分享的课表": Entry(en: "Select a schedule to share first", tw: "請先選擇要分享的課表", hk: "請先選擇要分享的課表", ja: "まず共有する時間割を選択してください"),
@@ -2482,6 +2584,9 @@ enum AppL10n {
         "课间十分钟，排队二十分钟，很公平": Entry(en: "Ten minutes of break, twenty minutes of queue — very fair", tw: "課間十分鐘，排隊二十分鐘，很公平", hk: "課間十分鐘，排隊二十分鐘，很公平", ja: "休みは10分、列は20分。なんとも公平だね"),
         "课间所剩无几，回 %s 稳妥": Entry(en: "Clock's ticking — back to %s", tw: "課間所剩無幾，回 %s 穩妥", hk: "課間所剩無幾，回 %s 穩妥", ja: "休み時間はもうわずか。%s に戻るのが確実です"),
         "课间是用来补觉的，不是用来假装社交的": Entry(en: "Breaks are for napping, not performative socializing", tw: "課間是用來補覺的，不是用來假裝社交的", hk: "課間是用來補覺的，不是用來假裝社交的", ja: "休憩は仮眠のためのもの、社交ごっこのためじゃない"),
+    ] }
+
+    private static func strings24() -> [String: Entry] { [
         "课间最忙的器官：拇指": Entry(en: "The busiest organ during break: your thumbs", tw: "課間最忙的器官：拇指", hk: "課間最忙的器官：拇指", ja: "休憩中に一番忙しい器官：親指"),
         "课间过半，下一站 %s": Entry(en: "Halfway done — next stop %s", tw: "課間過半，下一站 %s", hk: "課間過半，下一站 %s", ja: "休み時間も半分過ぎ、次は %s"),
         "调": Entry(en: "Adj", tw: "調", hk: "調", ja: "振替"),
@@ -2582,6 +2687,9 @@ enum AppL10n {
         "这天没有课程": Entry(en: "No classes on this day", tw: "這天沒有課程", hk: "這天沒有課程", ja: "この日に授業はありません"),
         "这天还没到，你提前慌什么": Entry(en: "That day isn't here yet — what exactly are you panicking about?", tw: "這天還沒到，你提前慌什麼", hk: "這天還沒到，你提前慌什麼", ja: "その日はまだ来ていない、何を先に焦っているの"),
         "这张课表还没有课程": Entry(en: "This schedule has no courses yet", tw: "這張課表還沒有課程", hk: "這張課表還沒有課程", ja: "この時間割にはまだ授業がありません"),
+    ] }
+
+    private static func strings25() -> [String: Entry] { [
         "这是 AGPL 与 MIT 最主要的区别：MIT 只要求「分发二进制时附带许可证」。AGPL 多了一条 —— 只要通过网络向用户提供服务，就必须开放源码。如果你只是个人下载安装自用，AGPL 不会向你提出任何要求。": Entry(en: "This is the key difference between AGPL and MIT: MIT only requires you to include the license when distributing binaries. AGPL adds one more condition — if you provide the software to users over a network, you must make the source code available. If you only download and use the app yourself, AGPL places no obligations on you.", tw: "這是 AGPL 與 MIT 最主要的區別：MIT 只要求「分發二進位制時附帶許可證」。AGPL 多了一條 —— 只要通過網路向用戶提供服務，就必須開放原始碼。如果你只是個人下載安裝自用，AGPL 不會向你提出任何要求。", hk: "這是 AGPL 與 MIT 最主要的區別：MIT 只要求「分發二進制時附帶許可證」。AGPL 多了一條 —— 只要通過網絡向用户提供服務，就必須開放源碼。如果你只是個人下載安裝自用，AGPL 不會向你提出任何要求。", ja: "これが AGPL と MIT の最大の違いです。MIT は「バイナリを配布する際にライセンスを同梱する」ことだけを求めます。AGPL にはもう1つ条件があります。「ネットワークを通じてユーザーにサービスを提供する場合、ソースコードを公開しなければならない」というものです。個人でダウンロードして自分だけ使う分には、AGPL は何も要求しません。"),
         "这次没成": Entry(en: "Didn't work this time", tw: "這次沒成", hk: "這次沒成", ja: "今回はだめでした"),
         "这段归你，怎么挥霍都行": Entry(en: "Free block — spend it however", tw: "這段歸你，怎麼揮霍都行", hk: "這段歸你，怎麼揮霍都行", ja: "この時間はあなたのもの。好きに使っていい"),
@@ -2682,6 +2790,9 @@ enum AppL10n {
         "阵雪": Entry(en: "Snow showers", tw: "陣雪", hk: "陣雪", ja: "にわか雪"),
         "阵风": Entry(en: "Gust", tw: "陣風", hk: "陣風", ja: "突風"),
         "降水": Entry(en: "Precipitation", tw: "降水", hk: "降水", ja: "降水"),
+    ] }
+
+    private static func strings26() -> [String: Entry] { [
         "降水 %d%%": Entry(en: "Rain %d%%", tw: "降水 %d%%", hk: "降水 %d%%", ja: "降水確率 %d%%"),
         "降水概率": Entry(en: "Chance of rain", tw: "降水機率", hk: "降水概率", ja: "降水確率"),
         "隐私政策": Entry(en: "Privacy Policy", tw: "隱私政策", hk: "隱私政策", ja: "プライバシーポリシー"),
@@ -2751,5 +2862,5 @@ enum AppL10n {
         "｜第%d-%d节": Entry(en: " · Periods %d-%d", tw: "｜第%d-%d節", hk: "｜第%d-%d節", ja: "｜第%d-%d時限"),
         "明日课程 / %@": Entry(en: "Tomorrow / %@", tw: "明日課程 / %@", hk: "明日課堂 / %@", ja: "明日の授業 / %@"),
         "今天 / %@": Entry(en: "Today / %@", tw: "今日課程 / %@", hk: "今日課堂 / %@", ja: "今日の授業 / %@"),
-    ]
+    ] }
 }
