@@ -1,0 +1,28 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 150494954b14fb8d7890b60492bd4a0d09f18388..d223167f5f3d676696c220fd540cc1fd7a4cee28 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -1,6 +1,6 @@
+ plugins {
+-    id("org.jetbrains.kotlin.multiplatform") version "2.4.10"
++    id("org.jetbrains.kotlin.multiplatform") version "2.4.21"
+     id("com.android.kotlin.multiplatform.library") version "9.4.0"
+     id("org.jetbrains.compose") version "1.12.2"
+-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.10"
++    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
+     `maven-publish`
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 3c93260ceddde6d24f00b8d652d6193a0baa5f97..de34dd9f09de478d25698badc1146a1084e7aee7 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -17,3 +17,9 @@ dependencyResolutionManagement {
+     repositories {
+-        google()
++        google {
++            content {
++                includeGroupByRegex("com\\.android.*")
++                includeGroupByRegex("com\\.google\\.android.*")
++                includeGroupByRegex("androidx.*")
++            }
++        }
+         mavenCentral()

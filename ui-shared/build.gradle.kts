@@ -38,17 +38,12 @@ val rustIosTasks = rustIosTargets.mapValues { (_, rustTarget) ->
         description = "cargo 编译 libnexio_native.a（$rustTarget）"
         workingDir = rustCrateDir.asFile
         inputs.dir(rustCrateDir.dir("src"))
-        inputs.file(rustCrateDir.file("Cargo.toml"))
+        inputs.files(rustCrateDir.file("Cargo.toml"), rustCrateDir.file("Cargo.lock"))
         outputs.file(rustCrateDir.file("target/$rustTarget/release/libnexio_native.a"))
         commandLine(
             rustCargoBinary ?: error("缺少 cargo，无法编译 iOS 端 Rust 像素算子"),
             "build", "--release", "--target", rustTarget,
         )
-    }
-}
-if (enableIos) {
-    tasks.matching { it.name.startsWith("link") && it.name.contains("Ios") }.configureEach {
-        dependsOn(rustIosTasks.values)
     }
 }
 
@@ -92,6 +87,11 @@ kotlin {
                     "-libraryPath",
                     rustCrateDir.dir("target/$rustTarget/release").asFile.absolutePath,
                 )
+            }
+            val cinteropTask = "cinteropNexio${target.name.replaceFirstChar(Char::uppercaseChar)}"
+            tasks.matching { it.name == cinteropTask }.configureEach {
+                dependsOn(rustIosTasks.getValue(target.name))
+                inputs.file(rustCrateDir.file("target/$rustTarget/release/libnexio_native.a"))
             }
         }
     }

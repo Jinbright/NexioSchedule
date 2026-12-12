@@ -5,8 +5,8 @@
 
 PRODUCT_NAME = NexioSchedule
 PRODUCT_BUNDLE_IDENTIFIER = com.haooz.iosschedule
-MARKETING_VERSION = 1.0.0
-CURRENT_PROJECT_VERSION = 1
+MARKETING_VERSION = 2.0.3
+CURRENT_PROJECT_VERSION = 203
 
 // 真机签名用的团队；模拟器构建可以留空，上真机前填自己的 Apple Developer Team ID
 DEVELOPMENT_TEAM =

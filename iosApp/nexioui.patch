@@ -1,0 +1,47 @@
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+index f584de063a4385504f7d892ef7ca05c4d7d1ad3f..6c1aef24c432cb4ea95b076afd3285d4f2297e0e 100644
+--- a/gradle/libs.versions.toml
++++ b/gradle/libs.versions.toml
+@@ -3,3 +3,3 @@
+ agp = "9.4.0"
+-kotlin = "2.4.10"
++kotlin = "2.4.21"
+ composeMultiplatform = "1.12.2"
+@@ -7,3 +7,3 @@ kotlinxCoroutines = "1.9.0"
+ kotlinxDatetime = "0.6.2"
+-softglass = "0.1.6"
++softglass = "0.1.7"
+ navigationevent = "1.1.2"
+diff --git a/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/ListPopupLayout.kt b/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/ListPopupLayout.kt
+index 4ca6e47f50efec8727e6b727d1c893703347dbc9..aa8c594f7e2445e3366e9dcb454469bdba670beb 100644
+--- a/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/ListPopupLayout.kt
++++ b/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/ListPopupLayout.kt
+@@ -673,3 +673,3 @@ private fun DropdownPopupPanel(
+                         if (submenuSlotMounted) {
+-                            Modifier.layerBackdrop(firstLevelBackdrop, alwaysRecord = true)
++                            Modifier.layerBackdrop(firstLevelBackdrop, recordKey = null)
+                         } else Modifier,
+diff --git a/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/MorphDropdownMenu.kt b/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/MorphDropdownMenu.kt
+index 17fb6355bbca9874400726606bd464ca12778b41..1cd6cec45ffae8981ee5e21b9c810508a7a9749b 100644
+--- a/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/MorphDropdownMenu.kt
++++ b/nexioui/src/commonMain/kotlin/com/haooz/nexioui/dropdown/MorphDropdownMenu.kt
+@@ -718,3 +718,3 @@ fun MorphDropdownMenu(
+                         if (submenuMounted) {
+-                            Modifier.layerBackdrop(firstLevelBackdrop, alwaysRecord = true)
++                            Modifier.layerBackdrop(firstLevelBackdrop, recordKey = null)
+                         } else Modifier
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 567908811448d74a36cb2c29735585dbce588a04..2edc78fff296145f15f2035af0105cb2bb716a37 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -21,3 +21,9 @@ dependencyResolutionManagement {
+     repositories {
+-        google()
++        google {
++            content {
++                includeGroupByRegex("com\\.android.*")
++                includeGroupByRegex("com\\.google\\.android.*")
++                includeGroupByRegex("androidx.*")
++            }
++        }
+         mavenCentral()

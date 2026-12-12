@@ -40,14 +40,24 @@ kotlin {
             iosArm64() to "aarch64-apple-ios",
             iosSimulatorArm64() to "aarch64-apple-ios-sim",
         ).forEach { (target, rustTarget) ->
+            val rustTaskSuffix = rustTarget.split('-').joinToString("") {
+                it.replaceFirstChar(Char::uppercaseChar)
+            }
+            val rustLibrary = rootProject.layout.projectDirectory.file(
+                "native/nexio-native/target/$rustTarget/release/libnexio_native.a",
+            )
+            val cinteropTask = "cinteropNexio${target.name.replaceFirstChar(Char::uppercaseChar)}"
+            tasks.matching { it.name == cinteropTask }.configureEach {
+                dependsOn(":ui-shared:buildRustIos$rustTaskSuffix")
+                inputs.file(rustLibrary)
+            }
             target.compilations.getByName("main") {
                 cinterops.create("applesysctl") {
                     defFile = project.file("src/nativeInterop/cinterop/apple-sysctl.def")
                     packageName = "applesysctl"
                 }
                 // AI 信封加密走 Rust（与鸿蒙同一份实现，见 native/nexio-native/src/ai_crypto.rs）。
-                // 静态库由 :ui-shared 的 buildRustIos* 编出来，core 只声明绑定：
-                // klib 里记下 -libraryPath，真正的链接发生在上层的 NexioShared framework。
+                // cinterop 读取 :ui-shared 编译好的对应平台静态库。
                 cinterops.create("nexio") {
                     defFile = rootProject.file("native/nexio-native/nexio.def")
                     includeDirs(rootProject.file("native/nexio-native/include"))
