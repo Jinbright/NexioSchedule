@@ -785,10 +785,10 @@ private final class NativeChromeController: UITabBarController, UITabBarControll
     }
 
     func configure(tabCount: Int, shiftMode: Bool, selectedIndex: Int) {
-        // 第三格是设置页入口（原「我的」已改名）
-        let titles = shiftMode ? [AppL10n.tr("排班课表"), AppL10n.tr("设置")] : [AppL10n.tr("今日"), AppL10n.tr("课程表"), AppL10n.tr("设置")]
-        let count = min(titles.count, max(1, tabCount))
+        let count = min(shiftMode ? 2 : 3, max(1, tabCount))
         if configuredShiftMode != shiftMode || configuredTabCount != count {
+            // 转场会逐帧调用 configure。仅在重建标签时读取本地化配置。
+            let titles = shiftMode ? [AppL10n.tr("排班课表"), AppL10n.tr("设置")] : [AppL10n.tr("今日"), AppL10n.tr("课程表"), AppL10n.tr("设置")]
             configuredShiftMode = shiftMode
             configuredTabCount = count
             let shells = (0..<count).map { index -> UIViewController in

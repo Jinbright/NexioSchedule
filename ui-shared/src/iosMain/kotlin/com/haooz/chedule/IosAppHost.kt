@@ -436,7 +436,8 @@ class IosAppHost {
                 LaunchedEffect(this@IosAppHost) {
                     snapshotFlow {
                         NativeHostSnapshot(
-                            selectedTab, tabCount, shiftMode, showsNativeTabBar,
+                            selectedTab, tabCount, shiftMode,
+                            scheduleViewIsTimeline, todayViewIsTimeline, showsNativeTabBar,
                             isDark, overlayActive, mainProgress, cutoutScale, cutoutCenterYRatio,
                             cutoutCenterXRatio,
                             nativeRouteIds, floatingOverlayActive, detailOverlayActive,
@@ -564,6 +565,8 @@ private data class NativeHostSnapshot(
     val selectedTab: Int,
     val tabCount: Int,
     val shiftMode: Boolean,
+    val scheduleViewIsTimeline: Boolean,
+    val todayViewIsTimeline: Boolean,
     val showsNativeTabBar: Boolean,
     val isDark: Boolean,
     val overlayActive: Boolean,

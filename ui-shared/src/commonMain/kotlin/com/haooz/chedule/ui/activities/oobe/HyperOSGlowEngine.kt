@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import com.haooz.chedule.i18n.AppLanguage
 import com.haooz.chedule.i18n.SystemRegion
+import com.haooz.chedule.ui.utils.isIosPlatform
 import com.haooz.chedule.uishared.resources.Res
 import com.haooz.chedule.uishared.resources.nexio_wordmark_en_logo
 import com.haooz.chedule.uishared.resources.nexio_wordmark_en_udf
@@ -205,7 +206,7 @@ internal class HyperOSGlowEngineSkia(
 
     // ---------- shader（AGSL / SkSL 同源，源码取自 Provision.apk） ----------
     private val intelliShader = RuntimeShader(INTELLI_SHADER)
-    private val glowShader = RuntimeShader(GLOW_SHADER)
+    private val glowShader = RuntimeShader(if (isIosPlatform) IOS_GLOW_SHADER else GLOW_SHADER)
     private val postShader = RuntimeShader(POST_SHADER)
     private val logoShader = RuntimeShader(LOGO_SHADER)
 
@@ -232,8 +233,7 @@ internal class HyperOSGlowEngineSkia(
     }
 
     /**
-     * 全屏直绘，uniform 用全屏像素坐标；shader 链 IntelliLight → Mitchell → PostProcess，
-     * 字标背景取 Mitchell 输出。
+     * 全屏直绘，uniform 用全屏像素坐标；字标和后处理共享同一份光场。
      */
     private fun relinkShaders() {
         glowShader.setInputShader("inputShader", intelliShader.asComposeShader())
@@ -918,6 +918,20 @@ half4 main(float2 fragCoord) {
 }
 """
 
+// iOS 在原分辨率直接计算光场。重复 16 次的 Mitchell 采样会逐次重算全部光源。
+// 保留边缘限制和抖动，避免在大面积渐变中出现色带。
+private const val IOS_GLOW_SHADER = """
+uniform shader inputShader;
+uniform float2 uILResolution;
+
+half4 main(float2 fragCoord) {
+    float2 coord = clamp(fragCoord, float2(0.5), uILResolution - float2(0.5));
+    half3 color = inputShader.eval(coord).rgb;
+    half noise = fract(52.9829 * fract(dot(half2(fragCoord), half2(0.06711, 0.00584))));
+    return half4(color + (noise - 0.5) / 255.0, 1.0);
+}
+"""
+
 private const val GLOW_SHADER = """
 uniform shader inputShader;
 uniform float2 uILResolution;
@@ -1475,6 +1489,7 @@ half4 main(float2 fragCoord) {
 internal val HYPER_OS_SHADER_SOURCES = listOf(
     INTELLI_SHADER,
     GLOW_SHADER,
+    IOS_GLOW_SHADER,
     WARP_SHADER,
     POST_SHADER,
     LOGO_SHADER,
