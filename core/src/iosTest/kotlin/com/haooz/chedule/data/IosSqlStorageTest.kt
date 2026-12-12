@@ -1,8 +1,11 @@
 package com.haooz.chedule.data
 
+import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.driver.native.NativeSqliteDriver
 import com.haooz.chedule.data.db.NexioDatabase
 import com.haooz.chedule.data.model.Course
+import com.haooz.chedule.data.platform.NsFileAppFile
+import com.haooz.chedule.data.platform.defaultDocumentsDir
 import com.haooz.chedule.data.storage.CourseRowAnchor
 import com.haooz.chedule.data.storage.SqlDriverBackend
 import com.haooz.chedule.data.storage.SqliteCourseRowStore
@@ -77,7 +80,42 @@ class IosSqlStorageTest {
 
     @Test
     fun `课程行表往返与外键级联`() {
-        val backend = openBackend()
+        assertCourseCascade(openBackend())
+    }
+
+    @Test
+    fun fileDatabaseEnforcesForeignKeysOnWriter() {
+        // 文件库使用独立的读写连接，事务外的 PRAGMA 查询只能检查读连接。
+        val dir = NsFileAppFile(defaultDocumentsDir()).resolve("ios-sql-${Random.nextLong()}")
+        dir.mkdirs()
+        try {
+            val driver = NativeSqliteDriver(
+                schema = NexioDatabase.Schema,
+                name = "cascade.db",
+                onConfiguration = { it.copy(extendedConfig = it.extendedConfig.copy(basePath = dir.path)) },
+            )
+            try {
+                val backend = SqlDriverBackend(driver)
+                backend.database.transaction {
+                    val enabled = driver.executeQuery(null, "PRAGMA foreign_keys", { cursor ->
+                        QueryResult.Value(if (cursor.next().value) cursor.getLong(0) else null)
+                    }, 0).value
+                    assertEquals(1L, enabled, "写连接必须启用外键")
+                }
+                assertCourseCascade(backend)
+                val orphan = driver.executeQuery(null, "PRAGMA foreign_key_check", { cursor ->
+                    QueryResult.Value(cursor.next().value)
+                }, 0).value
+                assertTrue(!orphan, "删除课表后不应留下孤立的周次或备注")
+            } finally {
+                driver.close()
+            }
+        } finally {
+            dir.delete()
+        }
+    }
+
+    private fun assertCourseCascade(backend: SqlDriverBackend) {
         val rows = SqliteCourseRowStore(backend.database)
         val anchor = CourseRowAnchor(
             scheduleId = "s1",

@@ -1,3 +1,7 @@
+> **iOS 开发分支 `ios-dev`** · 基于上游 [v2.0.3-1212](https://github.com/HaoZai000/NexioSchedule/releases/tag/v2.0.3-1212)，支持 iOS 26.1 及以上。参阅 [iOS 构建、签名与测试说明](iosApp/README.md)。从 [1.7.4 分支](https://github.com/Jinbright/NexioSchedule/tree/ios-build-v1.7.4) 升级前请先导出备份。
+>
+> 下方为上游项目介绍，下载链接指向上游发布页。
+
 <div align="center">
 
 <img src="docs/picture/app-icon.jpg" width="96" alt="Nexio课程表" />
